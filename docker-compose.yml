@@ -8,6 +8,11 @@ services:
       - mongo-data:/data/db
 
   backend:
+    networks:
+      default:
+      monitoring-net:
+        aliases:
+          - iprodigital-backend
     build: ./backend
     restart: unless-stopped
     deploy:
@@ -28,6 +33,11 @@ services:
       - "host.docker.internal:host-gateway"
 
   web:
+    networks:
+      default:
+      monitoring-net:
+        aliases:
+          - iprodigital-web
     build:
       context: .
       dockerfile: Dockerfile
@@ -46,3 +56,8 @@ services:
 volumes:
   mongo-data:
   uploads:
+
+networks:
+  monitoring-net:
+    external: true
+    name: monitoring-net

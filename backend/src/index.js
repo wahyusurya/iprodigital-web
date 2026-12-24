@@ -6,9 +6,11 @@ import { User } from './models.js';
 import { authRouter } from './routes/auth.js';
 import { entitiesRouter } from './routes/entities.js';
 import { uploadRouter, filesRouter } from './routes/upload.js';
+import { registerMetrics } from './metrics.js';
 
 const app = express();
 app.use(express.json({ limit: '2mb' }));
+registerMetrics(app); // GET /metrics for Prometheus (internal monitoring-net only)
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, app: config.appName }));
 app.use('/api/auth', authRouter);
